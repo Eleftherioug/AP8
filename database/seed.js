@@ -1,4 +1,5 @@
 // Import database and model
+const { sequelize, Track } = require('./setup');
 
 // Seed data
 const sampleTracks = [
@@ -100,4 +101,19 @@ const sampleTracks = [
   }
 ];
 
-// Seed database with sample data
+async function seedDatabase() {
+  try {
+    await sequelize.authenticate();
+
+    await Track.bulkCreate(sampleTracks);
+
+    console.log("Database seeded successfully!");
+
+  } catch (error) {
+    console.error("Seeding error:", error);
+  } finally {
+    await sequelize.close();
+  }
+}
+
+seedDatabase();
